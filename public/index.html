@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12366b">
+  <title>CBTis No. 200 | Control de préstamos del laboratorio</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="barra-superior">
+    <div class="marca">
+      <span class="marca-icono" aria-hidden="true">💻</span>
+      <div>
+        <h1>Sistema de Control de Préstamos</h1>
+        <p>CBTis No. 200 «Elvia Carrillo Puerto»</p>
+      </div>
+    </div>
+    <div class="acciones-header">
+      <button id="tema" type="button" class="btn btn-outline-light">🌙 Modo oscuro</button>
+      <button id="salir" type="button" class="btn btn-light btn-sm" hidden>Cerrar sesión</button>
+    </div>
+  </header>
+
+  <div class="contenedor-app">
+    <aside class="menu-lateral">
+      <div class="perfil-icono" aria-hidden="true">👨‍💻</div>
+      <h2>Encargado</h2>
+      <p class="subtitulo-menu">Administración del laboratorio</p>
+      <nav id="menu-principal" aria-label="Principal">
+        <a href="#inicio">⌂ <span>Inicio</span></a>
+        <a href="#inventario">▦ <span>Inventario</span></a>
+        <a href="#captura">＋ <span>Registrar préstamo</span></a>
+        <a href="#lista">⌕ <span>Consultar préstamos</span></a>
+        <a href="requerimientos.html">▤ <span>Requerimientos</span></a>
+      </nav>
+      <div class="mensaje-lateral">
+        <span aria-hidden="true">🖥️</span>
+        <p>Aprende · Usa · Cuida</p>
+      </div>
+    </aside>
+
+    <main id="inicio" class="contenido-principal">
+      <section id="acceso" class="tarjeta acceso-card">
+        <div class="encabezado-seccion">
+          <span class="icono-seccion" aria-hidden="true">🔐</span>
+          <div><h2>Acceso del encargado</h2><p>Inicia sesión para administrar los préstamos del laboratorio.</p></div>
+        </div>
+        <form id="entrar" class="form-acceso">
+          <label>Clave del encargado
+            <input name="clave" type="password" required autocomplete="current-password" placeholder="Escribe tu clave">
+          </label>
+          <button type="submit" class="btn btn-primary">Entrar al sistema</button>
+        </form>
+        <p id="aviso-acceso" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="inventario" class="tarjeta" hidden>
+        <div class="encabezado-seccion">
+          <span class="icono-seccion" aria-hidden="true">🗃️</span>
+          <div><h2>Inventario del laboratorio</h2><p>Consulta los artículos existentes, las unidades prestadas y las disponibles.</p></div>
+        </div>
+        <form id="articulo" class="form-inventario">
+          <div class="campos campos-inventario">
+            <label>Nombre del artículo
+              <input name="material" required minlength="2" maxlength="60" placeholder="Ej. Laptop, mouse, teclado">
+            </label>
+            <label>Matrícula / número de inventario
+              <input name="matricula" maxlength="30" placeholder="Ej. CBT200-EQ-001" autocomplete="off">
+            </label>
+            <label>Categoría
+              <select name="categoria" required>
+                <option value="Computadora">Computadora</option><option value="Periférico">Periférico</option>
+                <option value="Accesorio">Accesorio</option><option value="Equipo audiovisual">Equipo audiovisual</option>
+                <option value="Redes">Redes</option><option value="General">General</option>
+              </select>
+            </label>
+            <label>Cantidad total<input name="cantidad" type="number" min="0" step="1" required value="1"></label>
+            <label>Alerta cuando queden (o menos)<input name="stockMinimo" type="number" min="0" max="9999" step="1" required value="3"></label>
+          </div>
+          <button type="submit" class="btn btn-primary">＋ Agregar nuevo artículo</button>
+        </form>
+        <p id="mensaje-inventario" role="status" aria-live="polite"></p>
+        <div class="panel-estadisticas panel-inventario">
+          <article class="dato-estadistica"><span>Artículos registrados</span><strong id="invTipos">0</strong></article>
+          <article class="dato-estadistica"><span>Unidades en inventario</span><strong id="invTotal">0</strong></article>
+          <article class="dato-estadistica"><span>Unidades disponibles</span><strong id="invDisponibles">0</strong></article>
+        </div>
+        <div id="avisosInventario" class="avisos-inventario" role="status" aria-live="polite"></div>
+        <div class="barra-inventario-acciones"><label class="busqueda-inventario">Buscar en inventario por matrícula, artículo o categoría
+          <input id="buscarInventario" type="search" placeholder="Escribe la matrícula o el nombre del artículo…" autocomplete="off">
+        </label><button id="exportarInventario" type="button" class="btn btn-outline-success">⬇ Exportar inventario a Excel</button></div>
+        <div class="tabla-contenedor"><table class="tabla-inventario">
+          <thead><tr><th>Artículo</th><th>Matrícula / No. inventario</th><th>Categoría</th><th>Existencia</th><th>Prestados</th><th>Disponibles</th><th>Mínimo</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody id="filasInventario"><tr><td colspan="9">No hay artículos registrados.</td></tr></tbody>
+        </table></div>
+      </section>
+
+      <section id="captura" class="tarjeta" hidden>
+        <div class="encabezado-seccion">
+          <span class="icono-seccion" aria-hidden="true">➕</span>
+          <div><h2>Registrar préstamo</h2><p>Captura el equipo o periférico que se entrega al alumno.</p></div>
+        </div>
+        <form id="prestamo">
+          <div class="campos">
+            <label>Equipo o material disponible
+              <select name="material" id="materialPrestamo" required><option value="">Primero registra artículos en el inventario</option></select>
+            </label>
+            <label>Nombre completo del alumno
+              <input name="alumno" required minlength="2" maxlength="60" placeholder="Nombre completo del alumno">
+            </label>
+            <label>Matrícula del alumno
+              <input name="matricula" required minlength="4" maxlength="20" pattern="[A-Za-z0-9-]+" placeholder="Ej. 26A2001234" autocomplete="off">
+            </label>
+            <label>Límite de días para devolver
+              <input name="diasLimite" type="number" min="1" max="30" value="3" required>
+            </label>
+          </div>
+          <p id="disponibilidad-prestamo" class="texto-ayuda">Solo aparecen artículos con unidades disponibles.</p>
+          <button type="submit" class="btn btn-primary">Guardar préstamo</button>
+        </form>
+        <p id="mensaje" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="lista" class="tarjeta" hidden>
+        <div class="encabezado-seccion">
+          <span class="icono-seccion" aria-hidden="true">📋</span>
+          <div><h2>Préstamos registrados</h2><p>Busca, filtra y organiza los registros del equipo de cómputo.</p></div>
+        </div>
+        <div class="herramientas">
+          <label class="campo-busqueda">Buscar préstamo
+            <input id="buscar" type="search" placeholder="Buscar por material, alumno o matrícula..." autocomplete="off">
+          </label>
+          <label>Filtrar por estado
+            <select id="filtroEstado">
+              <option value="todos">Todos los estados</option>
+              <option value="pendiente">Pendientes</option>
+              <option value="devuelto">Devueltos</option>
+            </select>
+          </label>
+          <label>Ordenar por
+            <select id="ordenar">
+              <option value="id">Orden de registro</option>
+              <option value="material">Material (A-Z)</option>
+              <option value="alumno">Alumno (A-Z)</option>
+            </select>
+          </label>
+          <button id="limpiarBusqueda" type="button" class="btn btn-secondary">Limpiar búsqueda</button>
+        </div>
+        <div class="panel-estadisticas" aria-label="Estadísticas de préstamos">
+          <article class="dato-estadistica"><span>Total de préstamos</span><strong id="statTotal">0</strong></article>
+          <article class="dato-estadistica"><span>Pendientes</span><strong id="statPendientes">0</strong></article>
+          <article class="dato-estadistica"><span>Devueltos</span><strong id="statDevueltos">0</strong></article>
+        </div>
+        <div class="resumen-registros herramientas-archivo">
+          <p id="total" aria-live="polite"></p>
+          <div class="acciones-archivo">
+            <button id="exportarPrestamos" type="button" class="btn btn-outline-success">⬇ Exportar préstamos a Excel</button>
+            <button id="imprimir" type="button" class="btn btn-outline-secondary">▤ Reporte general / PDF</button>
+          </div>
+        </div>
+        <p id="aviso-lista" role="status" aria-live="polite"></p>
+        <ul id="registros"></ul>
+      </section>
+      <footer>CBTis No. 200 «Elvia Carrillo Puerto» · Sistema de Control de Préstamos</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
