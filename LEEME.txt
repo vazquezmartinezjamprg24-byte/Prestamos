@@ -1,0 +1,105 @@
+PRESTAMOS DEL LABORATORIO DE COMPUTACION - CBTis No. 200 «Elvia Carrillo Puerto»
+
+COMO ABRIR EL PROYECTO
+1. Extrae todo el contenido del archivo ZIP en una carpeta.
+2. Asegurate de tener Node.js 22.5 o superior instalado.
+   El proyecto utiliza SQLite integrado en Node.js (node:sqlite).
+3. En Windows, haz doble clic en iniciar.bat.
+4. Se abrira el navegador en http://localhost:3000.
+5. Inicia sesion con la clave inicial: computacion200
+
+IMPORTANTE
+- No abras index.html directamente ni uses Live Server. Esta aplicacion necesita
+  el servidor Node.js para guardar y consultar los prestamos.
+- La base de datos se crea automaticamente en la carpeta datos/ al iniciar.
+- El archivo .env contiene la clave del encargado. Puedes cambiar el valor de
+  CLAVE_ENCARGADO, pero conserva el nombre de la variable.
+- Para detener el servidor, vuelve a la ventana negra y presiona Ctrl + C.
+- Bootstrap se carga desde internet, por lo que algunas clases visuales requieren
+  conexion a internet.
+
+MEJORAS FUNCIONALES INCLUIDAS
+1. Editar un préstamo existente (material y alumno).
+3. Estadísticas automáticas: total, pendientes y devueltos.
+4. Generar un reporte general imprimible o guardarlo como PDF.
+5. Generar un reporte individual por alumno desde cada préstamo, con los artículos,
+   fechas, plazo permitido, estado y espacios para firmas.
+6. Inventario: agregar artículos, categorías y cantidades totales.
+7. Cálculo automático de unidades prestadas y unidades disponibles.
+8. Editar o eliminar artículos, con protección si hay unidades prestadas.
+9. Registrar préstamos únicamente de artículos del inventario con existencias disponibles.
+
+IMPORTANTE SOBRE EL INVENTARIO
+- Primero registra el equipo real que existe en el laboratorio desde la sección Inventario.
+- Conserva la cantidad total real de cada tipo de artículo.
+- Al registrar un préstamo, el sistema descuenta una unidad de las disponibles.
+- Cuando marcas un préstamo como devuelto, la unidad vuelve a estar disponible.
+- No se puede prestar más equipo del que está registrado ni eliminar un artículo que tenga unidades prestadas.
+
+
+
+NUEVA ACTUALIZACION: INVENTARIO Y PLAZOS DE DEVOLUCION
+- El inventario incluye 100 tipos de equipos y accesorios propios de un laboratorio de cómputo: computadoras, laptops, monitores, teclados, mouse, impresoras, proyectores, redes, cables, almacenamiento y componentes.
+- Las cantidades incluidas son EJEMPLOS para que el sistema tenga un catálogo inicial; verifica y ajusta las existencias a lo que realmente tiene el CBTis No. 200 «Elvia Carrillo Puerto».
+- Al registrar un préstamo, selecciona un plazo de 1 a 30 días (por defecto 3).
+- El sistema calcula la fecha límite de entrega y muestra la fecha del préstamo.
+- Al marcar un préstamo como devuelto, registra la fecha de devolución.
+- Los préstamos cuya fecha límite ya pasó se identifican como ATRASADOS.
+- La base de datos se crea automáticamente al iniciar; no borres la carpeta datos.
+
+
+ACTUALIZACIÓN SOLICITADA
+- Identidad institucional CBTis No. 200 «Elvia Carrillo Puerto» en el encabezado y reportes.
+- Catálogo inicial de 100 artículos de laboratorio.
+- Se recuperó la exportación a Excel: inventario y préstamos se descargan en archivos .xls que Microsoft Excel puede abrir.
+- El reporte individual reúne todos los préstamos del alumno y destaca los atrasados.
+- No se necesita crear ni manipular archivos CSV. La exportación a Excel se realiza con botones directos dentro del sistema.
+- Cada préstamo tiene el botón "Reporte del alumno". El reporte reúne los préstamos
+  de esa persona y muestra artículos, fechas, días permitidos, estado y firmas.
+- Se conserva el reporte general y la opción de imprimir o guardar como PDF.
+- En instalaciones nuevas se cargan 100 artículos de ejemplo. Si ya existía un inventario, se agregan solo los artículos faltantes y se conservan las cantidades ya registradas.
+
+
+ACTUALIZACIÓN: MATRÍCULA DEL ALUMNO
+- El registro de cada préstamo solicita nombre completo y matrícula del alumno.
+- La matrícula acepta de 4 a 20 caracteres: letras, números y guiones.
+- La matrícula aparece en la lista de préstamos y en los reportes generales e individuales.
+- Los reportes individuales agrupan los préstamos por matrícula para distinguir alumnos con nombres iguales.
+- Al editar un préstamo también se puede corregir la matrícula.
+- Si ya existe una base de datos de una versión anterior, el sistema agrega la columna de matrícula automáticamente; los préstamos antiguos aparecerán como "Sin matrícula" hasta que se editen.
+
+
+ACTUALIZACION DE INVENTARIO CON MATRICULA Y TABLA DESPLAZABLE
+- Cada registro del inventario cuenta con una matrícula / número de inventario.
+- Los artículos iniciales y los registros antiguos sin matrícula reciben automáticamente un código CBT200-INV-###.
+- Al agregar un artículo puedes escribir tu propio número de inventario; si lo dejas vacío, el sistema genera uno automáticamente.
+- Puedes editar la matrícula de cada artículo desde el botón Editar.
+- El buscador del inventario filtra por matrícula, nombre del artículo o categoría.
+- La tabla tiene desplazamiento vertical y encabezados fijos para que no se extienda demasiado en pantalla.
+
+
+ACTUALIZACION: EXPORTACION A EXCEL Y CATALOGO DE COMPUTO
+- En Inventario, el botón "Exportar inventario a Excel" descarga el catálogo con matrículas, categorías, existencias, unidades prestadas y disponibles.
+- En Consultar préstamos, el botón "Exportar préstamos a Excel" descarga los registros con alumno, matrícula, equipo, fechas, plazo y estado.
+- Los archivos se descargan en formato .xls compatible con Microsoft Excel; no es necesario abrir ni editar CSV.
+- El catálogo inicial contiene exactamente 100 artículos de cómputo y periféricos. Se retiraron del inventario inicial los ejemplos de alcohol y herramientas de taller que no corresponden al catálogo solicitado.
+- Los préstamos históricos se conservan para no perder reportes anteriores.
+
+
+NUEVAS MEJORAS 6 Y 7
+6. ALERTAS DE INVENTARIO BAJO
+- Cada artículo tiene un mínimo de existencias configurable (por defecto, 3).
+- Cuando las unidades disponibles son iguales o menores al mínimo, aparece una alerta en Inventario.
+- El mínimo se puede cambiar desde el botón Editar de cada artículo.
+- Las alertas también aparecen en la exportación de inventario a Excel.
+
+7. CONTROL DE MANTENIMIENTO DE EQUIPOS
+- Cada registro de artículo puede marcarse como Operativo o En mantenimiento.
+- Al enviarlo a mantenimiento, el encargado escribe el motivo o la falla.
+- Los artículos en mantenimiento muestran su estado y el motivo en los avisos.
+- Mientras un artículo esté en mantenimiento, sus unidades disponibles se consideran 0 y no se pueden prestar.
+- Al terminar la reparación, usa el botón Marcar operativo para habilitar nuevamente los préstamos.
+- El estado y el detalle de mantenimiento también se incluyen al exportar el inventario a Excel.
+
+NOTA SOBRE MANTENIMIENTO
+El estado se aplica al registro completo del artículo (por ejemplo, al tipo “Laptop”), no a una unidad individual. Si el laboratorio necesita controlar laptops individuales por separado, cada equipo debe registrarse como un artículo independiente con su propio número de inventario.
